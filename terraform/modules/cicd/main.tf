@@ -23,15 +23,11 @@ resource "aws_ecr_repository" "repo" {
   }
 }
 
-# lets github actions get aws credentials without storing any keys.
-# only one of these can exist per account, so if the account already has
-# one for github this will fail and we should import it instead
-resource "aws_iam_openid_connect_provider" "github" {
-  url            = "https://token.actions.githubusercontent.com"
-  client_id_list = ["sts.amazonaws.com"]
-  # aws doesnt really check this for github anymore but older provider
-  # versions still want it
-  thumbprint_list = ["6938fd4d98bab03faadb97b34396831e3780aea1"]
+# the account already has a github oidc provider (only one is allowed per
+# account), so we look it up instead of creating it. dont import it, or
+# terraform destroy would delete it for everything else that uses it
+data "aws_iam_openid_connect_provider" "github" {
+  url = "https://token.actions.githubusercontent.com"
 }
 
 resource "aws_iam_role" "github_actions" {
@@ -43,7 +39,7 @@ resource "aws_iam_role" "github_actions" {
     Statement = [{
       Effect    = "Allow"
       Action    = "sts:AssumeRoleWithWebIdentity"
-      Principal = { Federated = aws_iam_openid_connect_provider.github.arn }
+      Principal = { Federated = data.aws_iam_openid_connect_provider.github.arn }
       Condition = {
         StringEquals = {
           "token.actions.githubusercontent.com:aud" = "sts.amazonaws.com"
