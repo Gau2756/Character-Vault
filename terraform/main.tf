@@ -11,7 +11,7 @@ terraform {
   # remote state so all 4 of us share it. the bucket gets made once by hand
   # with the aws cli (terraform cant create its own backend)
   backend "s3" {
-    bucket       = "CHANGE-ME-state-bucket" # TODO put our real bucket name here
+    bucket       = "character-vault-tfstate-se7enb2st"
     key          = "character-vault/terraform.tfstate"
     region       = "us-east-1"
     use_lockfile = true
