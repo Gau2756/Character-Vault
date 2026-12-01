@@ -1,0 +1,61 @@
+name: build and push
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/build-and-push.yml"
+  workflow_dispatch:
+    inputs:
+      deploy_lambda:
+        description: "Update the lambda functions after the push (turn this off for the first run, they dont exist yet)"
+        type: boolean
+        default: true
+
+# id-token is needed for the OIDC login to aws
+permissions:
+  id-token: write
+  contents: read
+
+env:
+  AWS_REGION: us-east-1 # same as region in terraform
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        service: [api, worker]
+    env:
+      # has to match name in terraform, both the ecr repo and lambda use this name
+      IMAGE: character-vault-${{ matrix.service }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::666730517640:role/character-vault-github-actions
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Log in to ECR
+        id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build and push
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          # provenance=false because lambda doesnt accept the extra attestation manifest
+          docker build --provenance=false -t $REGISTRY/$IMAGE:${{ github.sha }} backend/${{ matrix.service }}
+          docker push $REGISTRY/$IMAGE:${{ github.sha }}
+
+      - name: Update lambda
+        if: ${{ github.event.inputs.deploy_lambda != 'false' }}
+        env:
+          REGISTRY: ${{ steps.ecr.outputs.registry }}
+        run: |
+          aws lambda update-function-code \
+            --function-name $IMAGE \
+            --image-uri $REGISTRY/$IMAGE:${{ github.sha }}
