@@ -2,7 +2,7 @@ variable "name_prefix" {
   type = string
 }
 
-variable "github_repo" {
-  description = "org/repo, for example myorg/character-vault"
+variable "github_repo_sub" {
+  description = "the repo as it appears in the oidc sub claim, with owner and repo ids"
   type        = string
 }
