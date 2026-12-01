@@ -9,7 +9,7 @@ variable "name" {
   default = "character-vault"
 }
 
-# format is org/repo, set in terraform.tfvars
-variable "github_repo" {
+# what the github oidc token puts after "repo:" in its sub claim (includes owner and repo ids)
+variable "github_repo_sub" {
   type = string
 }
