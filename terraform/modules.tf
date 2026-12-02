@@ -19,6 +19,11 @@ module "api" {
 module "export" {
   source      = "./modules/export"
   name_prefix = var.name
+
+  table_name = module.data.table_name
+  table_arn  = module.data.table_arn
+
+  worker_image_uri = "${module.cicd.repo_urls["worker"]}:${var.worker_image_tag}"
 }
 
 module "frontend" {

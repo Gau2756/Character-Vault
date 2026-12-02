@@ -13,3 +13,10 @@ variable "name" {
 variable "github_repo_sub" {
   type = string
 }
+
+
+variable "worker_image_tag" {
+  type        = string
+  description = "Initial ECR image tag for the PDF export worker."
+  default     = "b8f3d702c149070732e996c73b972f6045743dbf"
+}
