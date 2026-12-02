@@ -29,7 +29,7 @@ provider "aws" {
 }
 
 module "cicd" {
-  source      = "./modules/cicd"
-  name_prefix = var.name
+  source          = "./modules/cicd"
+  name_prefix     = var.name
   github_repo_sub = var.github_repo_sub
 }
