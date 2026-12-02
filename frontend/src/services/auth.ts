@@ -5,9 +5,15 @@ const REGION = import.meta.env.VITE_AWS_REGION;
 const USER_POOL_ID = import.meta.env.VITE_COGNITO_USER_POOL_ID;
 const CLIENT_ID = import.meta.env.VITE_COGNITO_CLIENT_ID;
 
-const COGNITO_DOMAIN =
-    import.meta.env.VITE_COGNITO_DOMAIN?.replace(/\/+$/, "");
+const rawDomain = import.meta.env.VITE_COGNITO_DOMAIN
+    ?.replace(/\/+$/, "");
 
+const COGNITO_DOMAIN = rawDomain
+    ? rawDomain.startsWith("https://")
+        ? rawDomain
+        : `https://${rawDomain}`
+    : undefined;
+    
 const APP_URL = `${window.location.origin}/`;
 
 export const authConfig: AuthProviderProps = {
