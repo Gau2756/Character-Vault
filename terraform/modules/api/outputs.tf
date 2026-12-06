@@ -1,3 +1,8 @@
-# outputs this module has to expose (add them as you build it):
-#   api_url
-#   api_function_name
+# goes in VITE_API_URL
+output "api_url" {
+  value = aws_apigatewayv2_api.this.api_endpoint
+}
+
+output "function_name" {
+  value = aws_lambda_function.api.function_name
+}

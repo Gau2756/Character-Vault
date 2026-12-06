@@ -45,3 +45,18 @@ module "cognito" {
   logout_urls   = var.app_urls
 }
 
+module "api" {
+  source             = "./modules/api"
+  name_prefix        = var.name
+  ecr_repository_url = module.cicd.repo_urls["api"]
+  table_name         = module.data.table_name
+  table_arn          = module.data.table_arn
+  cognito_issuer     = module.cognito.issuer
+  cognito_client_id  = module.cognito.client_id
+  allowed_origins    = [for u in var.app_urls : trimsuffix(u, "/")]
+}
+
+module "data" {
+  source      = "./modules/data"
+  name_prefix = var.name
+}
