@@ -33,3 +33,15 @@ module "cicd" {
   name_prefix     = var.name
   github_repo_sub = var.github_repo_sub
 }
+
+
+#EDIT: add module blocks for cognito, data, api
+
+# terraform/main.tf
+module "cognito" {
+  source        = "./modules/cognito"
+  name_prefix   = var.name
+  callback_urls = var.app_urls
+  logout_urls   = var.app_urls
+}
+
