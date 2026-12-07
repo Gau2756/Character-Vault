@@ -185,13 +185,16 @@ export default function CharacterEditor() {
     }
 
     return (
-        <main>
+    <main className="character-editor">
 
-            <button
-                onClick={() => navigate("/dashboard")}
-            >
-                Back to Dashboard
-            </button>
+        <button
+            className="back-button"
+            onClick={() => navigate("/dashboard")}
+        >
+            &lt; Back to Dashboard
+        </button>
+
+        <header className="editor-heading">
 
             <h1>
                 {character
@@ -199,52 +202,67 @@ export default function CharacterEditor() {
                     : "Create Character"}
             </h1>
 
-            {error && (
-                <p role="alert">{error}</p>
-            )}
+            <p>
+                {character
+                    ? "Edit Character Sheet"
+                    : "New Character Sheet"}
+            </p>
 
-            {isEditing && character && (
+        </header>
 
-                <fieldset disabled={deleting}>
+        {error && (
+            <p role="alert">{error}</p>
+        )}
 
-                    <ShareDialog
-                        key={`share-${character.id}`}
-                        characterId={character.id}
-                        characterName={character.name}
-                    />
+        {isEditing && character && (
 
-                    <ExportButton
-                        key={`export-${character.id}`}
-                        characterId={character.id}
-                    />
+            <fieldset
+                className="editor-toolbar"
+                disabled={deleting}
+            >
 
-                    <button
-                        type="button"
-                        onClick={handleDelete}
-                        disabled={deleting}
-                    >
-                        {deleting
-                            ? "Deleting..."
-                            : "Delete Character"}
-                    </button>
-
-                </fieldset>
-
-            )}
-
-            <fieldset disabled={deleting}>
-
-                <CharacterForm
-                    key={id ?? "new"}
-                    initialValues={
-                        character ?? defaultCharacter
-                    }
-                    onSubmit={handleSave}
-                    onCancel={() => navigate("/dashboard")}
+                <ShareDialog
+                    key={`share-${character.id}`}
+                    characterId={character.id}
+                    characterName={character.name}
                 />
+
+                <ExportButton
+                    key={`export-${character.id}`}
+                    characterId={character.id}
+                />
+
+                <button
+                    className="editor-delete"
+                    type="button"
+                    onClick={handleDelete}
+                    disabled={deleting}
+                >
+                    {deleting
+                        ? "Deleting..."
+                        : "Delete Character"}
+                </button>
 
             </fieldset>
 
-        </main>
-    );
+        )}
+
+        <fieldset
+            className="editor-form-container"
+            disabled={deleting}
+        >
+
+            <CharacterForm
+                key={id ?? "new"}
+                initialValues={
+                    character ?? defaultCharacter
+                }
+                onSubmit={handleSave}
+                onCancel={() => navigate("/dashboard")}
+            />
+
+        </fieldset>
+
+    </main>
+);
 }

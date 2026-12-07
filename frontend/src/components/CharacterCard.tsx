@@ -1,6 +1,15 @@
 import { Link } from "react-router-dom";
-import type { Character } from "../types/character";
+import type { Character, AbilityScores } from "../types/character";
 
+
+const abilityOrder: (keyof AbilityScores)[] = [
+    "STR",
+    "DEX",
+    "CON",
+    "INT",
+    "WIS",
+    "CHA"
+];
 
 interface Props {
     character: Character;
@@ -47,10 +56,13 @@ export default function CharacterCard({
                     {character.characterClass}
                 </p>
 
-                <p>
-                    {character.background} ·{" "}
-                    {character.alignment}
-                </p>
+                {(character.background || character.alignment) && (
+                    <p>
+                        {[character.background, character.alignment]
+                            .filter(Boolean)
+                            .join(" · ")}
+                    </p>
+                )}
             </div>
 
             <div className="character-health">
@@ -100,24 +112,30 @@ export default function CharacterCard({
             </div>
 
             <div className="ability-scores">
-                {Object.entries(character.stats).map(
-                    ([ability, score]) => (
-                        <div
-                            className="ability-box"
-                            key={ability}
-                        >
-                            <span>{ability}</span>
 
-                            <strong>{score}</strong>
+                {abilityOrder.map(ability => (
 
-                            <span>
-                                {formatModifier(
-                                    abilityModifier(score)
-                                )}
-                            </span>
-                        </div>
-                    )
-                )}
+                    <div
+                        className="ability-box"
+                        key={ability}
+                    >
+
+                        <span>{ability}</span>
+
+                        <strong>
+                            {character.stats[ability]}
+                        </strong>
+
+                        <span>
+                            {formatModifier(
+                                abilityModifier(character.stats[ability])
+                            )}
+                        </span>
+
+                    </div>
+
+                ))}
+
             </div>
 
             <div className="proficiency">

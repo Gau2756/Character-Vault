@@ -5,7 +5,6 @@ import { Link } from "react-router-dom";
 import CharacterCard from "../components/CharacterCard";
 
 import { api } from "../services/api";
-import { redirectToCognitoLogout } from "../services/auth";
 
 import type {
     Character,
@@ -25,7 +24,6 @@ export default function Dashboard() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [deletingId, setDeletingId] = useState<string | null>(null);
-    const [loggingOut, setLoggingOut] = useState(false);
 
 
     // Retrieve owned and shared characters
@@ -121,111 +119,90 @@ export default function Dashboard() {
 
     // Sign out of Cognito
 
-    async function handleLogout() {
-
-        setLoggingOut(true);
-        setError("");
-
-        try {
-
-            await auth.removeUser();
-
-            redirectToCognitoLogout();
-
-        } catch (err) {
-
-            setError(
-                err instanceof Error
-                    ? err.message
-                    : "Failed to sign out."
-            );
-
-            setLoggingOut(false);
-
-        }
-    }
+    
 
 
     return (
-        <main>
+    <main className="dashboard">
 
-            <header>
+        {error && (
+            <p role="alert">{error}</p>
+        )}
 
-                <h1>Character Vault</h1>
+        {loading ? (
 
-                <p>Signed in as {auth.user?.profile.email}</p>
+            <p>Loading characters...</p>
 
-                <button
-                    onClick={handleLogout}
-                    disabled={loggingOut}
-                >
-                    {loggingOut ? "Signing Out..." : "Sign Out"}
-                </button>
+        ) : (
 
-            </header>
+            <>
 
+                {/* Owned characters */}
 
-            {error && (
-                <p role="alert">{error}</p>
-            )}
+                <section className="dashboard-section">
 
-
-            {loading ? (
-
-                <p>Loading characters...</p>
-
-            ) : (
-
-                <>
-
-                    {/* Owned characters */}
-
-                    <section>
+                    <div className="section-heading">
 
                         <h2>My Characters</h2>
 
-                        <Link to="/characters/new">
-                            Create Character
+                        <Link
+                            className="button-link"
+                            to="/characters/new"
+                        >
+                            + Create Character
                         </Link>
 
-                        {!error && characters.length === 0 && (
-                            <p>You haven't created any characters yet.</p>
-                        )}
+                    </div>
 
-                        <fieldset disabled={deletingId !== null}>
+                    {!error && characters.length === 0 && (
+                        <p className="empty-message">
+                            You haven't created any characters yet.
+                        </p>
+                    )}
 
-                            {characters.map(character => (
+                    <fieldset
+                        className="character-list"
+                        disabled={deletingId !== null}
+                    >
 
-                                <CharacterCard
-                                    key={character.id}
-                                    character={character}
-                                    onDelete={handleDelete}
-                                />
+                        {characters.map(character => (
 
-                            ))}
+                            <CharacterCard
+                                key={character.id}
+                                character={character}
+                                onDelete={handleDelete}
+                            />
 
-                        </fieldset>
+                        ))}
 
-                        {deletingId !== null && (
-                            <p>Deleting character...</p>
-                        )}
+                    </fieldset>
 
-                    </section>
+                    {deletingId !== null && (
+                        <p>Deleting character...</p>
+                    )}
 
+                </section>
 
-                    {/* Shared characters */}
+                {/* Shared characters */}
 
-                    <section>
+                <section className="dashboard-section">
 
+                    <div className="section-heading">
                         <h2>Shared With Me</h2>
+                    </div>
 
-                        {!error && sharedCharacters.length === 0 && (
-                            <p>No characters have been shared with you.</p>
-                        )}
+                    {!error && sharedCharacters.length === 0 && (
+                        <p className="empty-message">
+                            No characters have been shared with you.
+                        </p>
+                    )}
+
+                    <div className="shared-character-list">
 
                         {sharedCharacters.map(character => (
 
                             <article
+                                className="shared-character-card"
                                 key={`${character.ownerId}:${character.characterId}`}
                             >
 
@@ -241,12 +218,14 @@ export default function Dashboard() {
 
                         ))}
 
-                    </section>
+                    </div>
 
-                </>
+                </section>
 
-            )}
+            </>
 
-        </main>
-    );
+        )}
+
+    </main>
+);
 }

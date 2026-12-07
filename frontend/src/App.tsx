@@ -6,11 +6,14 @@ import {
 } from "react-router-dom";
 
 import ProtectedRoute from "./components/ProtectedRoute";
+import AppLayout from "./components/AppLayout";
 
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import CharacterEditor from "./pages/CharacterEditor";
 import SharedCharacter from "./pages/SharedCharacter";
+
+import "./App.css";
 
 export default function App() {
 
@@ -26,33 +29,35 @@ export default function App() {
                     element={<Login />}
                 />
 
-
                 {/* Protected routes */}
 
                 <Route element={<ProtectedRoute />}>
 
-                    <Route
-                        path="/dashboard"
-                        element={<Dashboard />}
-                    />
+                    <Route element={<AppLayout />}>
 
-                    <Route
-                        path="/characters/new"
-                        element={<CharacterEditor />}
-                    />
+                        <Route
+                            path="/dashboard"
+                            element={<Dashboard />}
+                        />
 
-                    <Route
-                        path="/characters/:id"
-                        element={<CharacterEditor />}
-                    />
+                        <Route
+                            path="/characters/new"
+                            element={<CharacterEditor />}
+                        />
 
-                    <Route
-                        path="/shared/:ownerId/:id"
-                        element={<SharedCharacter />}
-                    />
+                        <Route
+                            path="/characters/:id"
+                            element={<CharacterEditor />}
+                        />
+
+                        <Route
+                            path="/shared/:ownerId/:id"
+                            element={<SharedCharacter />}
+                        />
+
+                    </Route>
 
                 </Route>
-
 
                 {/* Invalid routes */}
 

@@ -141,20 +141,22 @@ export default function SharedCharacter() {
 
 
     return (
-        <main>
+        <main className="shared-character">
 
-            <Link to="/dashboard">
-                Back to Dashboard
+            <Link className="back-link" to="/dashboard">
+                &lt; Back to Dashboard
             </Link>
 
 
             {/* Character identity */}
 
-            <header>
+            <header className="editor-heading">
 
                 <h1>{character.name}</h1>
 
-                <p>Shared Character — Read Only</p>
+                <span className="readonly-badge">
+                    Shared Character — Read Only
+                </span>
 
                 <p>{character.system}</p>
 
@@ -169,11 +171,11 @@ export default function SharedCharacter() {
 
             {/* General information */}
 
-            <section>
+            <section className="form-section">
 
                 <h2>Character Information</h2>
 
-                <dl>
+                <dl className="character-details">
 
                     <dt>Race</dt>
                     <dd>{character.race || "Not specified"}</dd>
@@ -203,11 +205,11 @@ export default function SharedCharacter() {
 
             {/* Combat statistics */}
 
-            <section>
+            <section className="form-section">
 
                 <h2>Combat Statistics</h2>
 
-                <dl>
+                <dl className="character-details">
 
                     <dt>Hit Points</dt>
                     <dd>
@@ -233,11 +235,11 @@ export default function SharedCharacter() {
 
             {/* Ability scores */}
 
-            <section>
+            <section className="form-section">
 
                 <h2>Ability Scores</h2>
 
-                <table>
+                <table className="ability-table">
 
                     <thead>
                         <tr>
@@ -276,7 +278,7 @@ export default function SharedCharacter() {
 
             {/* Inventory */}
 
-            <section>
+            <section className="form-section">
 
                 <h2>Inventory</h2>
 
@@ -301,7 +303,7 @@ export default function SharedCharacter() {
 
             {/* Abilities and features */}
 
-            <section>
+            <section className="form-section">
 
                 <h2>Abilities and Features</h2>
 
@@ -326,16 +328,18 @@ export default function SharedCharacter() {
 
             {/* Character notes */}
 
-            <section>
+            <section className="form-section">
 
                 <h2>Notes</h2>
 
-                <p>{character.notes || "No notes recorded."}</p>
+                <p className="character-notes">
+                    {character.notes || "No notes recorded."}
+                </p>
 
             </section>
 
 
-            <footer>
+            <footer className="character-footer">
 
                 <p>
                     Last updated:{" "}

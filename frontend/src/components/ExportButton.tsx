@@ -197,7 +197,7 @@ export default function ExportButton({
 
 
     return (
-        <div>
+        <div className="export-control">
 
             <button
                 type="button"
@@ -213,25 +213,27 @@ export default function ExportButton({
 
             </button>
 
-
             {status === "QUEUED" && (
 
-                <p role="status">
+                <p
+                    className="export-status"
+                    role="status"
+                >
                     Your character sheet is being generated.
                 </p>
 
             )}
 
-
             {status === "DONE" && downloadUrl && (
 
-                <div>
+                <div className="export-result">
 
                     <p role="status">
                         Your PDF is ready.
                     </p>
 
                     <a
+                        className="download-link"
                         href={downloadUrl}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -243,13 +245,11 @@ export default function ExportButton({
 
             )}
 
-
             {error && (
 
                 <p role="alert">{error}</p>
 
             )}
-
 
             {jobId && (
                 status === "TIMEOUT" ||
@@ -258,6 +258,7 @@ export default function ExportButton({
             ) && (
 
                 <button
+                    className="export-retry"
                     type="button"
                     onClick={handleRetryStatus}
                     disabled={!token}

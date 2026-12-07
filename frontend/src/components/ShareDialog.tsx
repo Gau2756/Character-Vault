@@ -252,6 +252,7 @@ export default function ShareDialog({
 
 
             <dialog
+                className="share-dialog"
                 ref={dialogRef}
                 aria-labelledby="share-dialog-title"
                 onClose={() => setIsOpen(false)}
@@ -274,7 +275,10 @@ export default function ShareDialog({
 
                 {/* Share with a new recipient */}
 
-                <form onSubmit={handleShare}>
+                <form
+                    className="share-form"
+                    onSubmit={handleShare}
+                >
 
                     <label htmlFor="share-email">
                         Email address
@@ -313,7 +317,7 @@ export default function ShareDialog({
 
                 {/* Existing recipients */}
 
-                <section>
+                <section className="share-recipients">
 
                     <h3>People With Access</h3>
 
@@ -332,15 +336,19 @@ export default function ShareDialog({
                                 </p>
                             )}
 
-                            <ul>
+                            <ul className="recipient-list">
 
                                 {shares.map(share => (
 
                                     <li key={share.email}>
 
-                                        <span>{share.email}</span>
+                                        <div className="recipient-info">
 
-                                        {" — Read only "}
+                                            <strong>{share.email}</strong>
+
+                                            <small>Read only</small>
+
+                                        </div>
 
                                         <button
                                             type="button"
@@ -367,13 +375,17 @@ export default function ShareDialog({
                 </section>
 
 
-                <button
-                    type="button"
-                    onClick={closeDialog}
-                    disabled={busy}
-                >
-                    Close
-                </button>
+                <footer className="dialog-actions">
+
+                    <button
+                        type="button"
+                        onClick={closeDialog}
+                        disabled={busy}
+                    >
+                        Close
+                    </button>
+
+                </footer>
 
             </dialog>
 

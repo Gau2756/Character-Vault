@@ -40,28 +40,59 @@ export default function Login() {
     }
 
     return (
-        <main>
+    <main className="login-page">
 
-            <h1>Character Vault</h1>
+        <div className="login-panel">
 
-            <p>
-                Create, manage, share, and export your
-                tabletop RPG characters.
-            </p>
+            <header className="login-header">
 
-            {(error || auth.error) && (
-                <p role="alert">
-                    {error || auth.error?.message}
+                <h1>Character Vault</h1>
+
+                <p>
+                    Tabletop Role-Playing Character Archive
                 </p>
-            )}
 
-            <button
-                onClick={handleLogin}
-                disabled={!!auth.activeNavigator}
-            >
-                Sign In / Register
-            </button>
+            </header>
 
-        </main>
-    );
+            <section className="login-content">
+
+                <h2>Welcome to Character Vault</h2>
+
+                <p>
+                    Create, manage, share, and export your
+                    tabletop RPG characters.
+                </p>
+
+                <hr />
+
+                <p>
+                    Sign in to access your character archive,
+                    or register to create a new account.
+                </p>
+
+                {(error || auth.error) && (
+                    <p role="alert">
+                        {error || auth.error?.message}
+                    </p>
+                )}
+
+                <button
+                    onClick={handleLogin}
+                    disabled={!!auth.activeNavigator}
+                >
+                    Sign In / Register
+                </button>
+
+            </section>
+
+            <footer className="site-footer">
+
+                Character Vault — Character Management System
+
+            </footer>
+
+        </div>
+
+    </main>
+);
 }
