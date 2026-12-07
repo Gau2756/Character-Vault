@@ -38,11 +38,16 @@ module "cicd" {
 #EDIT: add module blocks for cognito, data, api
 
 # terraform/main.tf
-module "cognito" {
-  source        = "./modules/cognito"
+module "auth" {
+  source        = "./modules/auth"
   name_prefix   = var.name
   callback_urls = var.app_urls
   logout_urls   = var.app_urls
+}
+
+moved {
+  from = module.cognito
+  to   = module.auth
 }
 
 module "api" {
@@ -51,8 +56,8 @@ module "api" {
   ecr_repository_url = module.cicd.repo_urls["api"]
   table_name         = module.data.table_name
   table_arn          = module.data.table_arn
-  cognito_issuer     = module.cognito.issuer
-  cognito_client_id  = module.cognito.client_id
+  cognito_issuer     = module.auth.issuer
+  cognito_client_id  = module.auth.app_client_id
   allowed_origins    = [for u in var.app_urls : trimsuffix(u, "/")]
 }
 

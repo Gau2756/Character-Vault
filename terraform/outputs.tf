@@ -7,19 +7,19 @@ output "ecr_repo_urls" {
 }
 
 output "cognito_user_pool_id" {
-  value = module.cognito.user_pool_id
+  value = module.auth.user_pool_id
 }
 
 output "cognito_client_id" {
-  value = module.cognito.client_id
+  value = module.auth.app_client_id
 }
 
 output "cognito_domain_url" {
-  value = module.cognito.domain_url
+  value = module.auth.cognito_domain
 }
 
 output "cognito_issuer" {
-  value = module.cognito.issuer
+  value = module.auth.issuer
 }
 
 output "dynamodb_table_name" {
@@ -36,5 +36,5 @@ output "api_url" {
 }
 
 output "api_function_name" {
-  value = module.api.function_name
+  value = module.api.api_function_name
 }
