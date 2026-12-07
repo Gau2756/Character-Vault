@@ -29,3 +29,9 @@ variable "app_urls" {
   default = ["http://localhost:5173/"]
 }
 
+
+# who gets the alarm emails (each person clicks the aws confirmation link once)
+variable "alert_emails" {
+  type    = list(string)
+  default = []
+}

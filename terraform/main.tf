@@ -35,14 +35,18 @@ module "cicd" {
 }
 
 
-#EDIT: add module blocks for cognito, data, api
+# the deployed site plus localhost. cognito needs the trailing slash (it has
+# to match redirect_uri in auth.ts exactly), cors needs it without
+locals {
+  app_urls = concat(var.app_urls, ["https://${module.frontend.cloudfront_domain}/"])
+}
 
 # terraform/main.tf
 module "auth" {
   source        = "./modules/auth"
   name_prefix   = var.name
-  callback_urls = var.app_urls
-  logout_urls   = var.app_urls
+  callback_urls = local.app_urls
+  logout_urls   = local.app_urls
 }
 
 moved {
@@ -58,7 +62,7 @@ module "api" {
   table_arn          = module.data.table_arn
   cognito_issuer     = module.auth.issuer
   cognito_client_id  = module.auth.app_client_id
-  allowed_origins    = [for u in var.app_urls : trimsuffix(u, "/")]
+  allowed_origins    = [for u in local.app_urls : trimsuffix(u, "/")]
 
   export_queue_url    = module.export.queue_url
   export_queue_arn    = module.export.queue_arn

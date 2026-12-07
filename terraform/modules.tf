@@ -23,4 +23,13 @@ module "frontend" {
 module "monitoring" {
   source      = "./modules/monitoring"
   name_prefix = var.name
+  region      = var.region
+
+  api_id               = module.api.api_id
+  api_function_name    = module.api.api_function_name
+  worker_function_name = module.export.worker_function_name
+  queue_name           = module.export.queue_name
+  dlq_name             = module.export.dlq_name
+
+  alert_emails = var.alert_emails
 }
