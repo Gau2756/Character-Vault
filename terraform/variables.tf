@@ -20,3 +20,12 @@ variable "worker_image_tag" {
   description = "Initial ECR image tag for the PDF export worker."
   default     = "b8f3d702c149070732e996c73b972f6045743dbf"
 }
+
+#EDIT: add app_url / callback URLs
+
+# terraform/variables.tf
+variable "app_urls" {
+  type    = list(string)
+  default = ["http://localhost:5173/"]
+}
+
