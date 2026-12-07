@@ -149,6 +149,8 @@ def char_sk(char_id):
 def share_sk(char_id, email):
     return f"SHARE#{char_id}#{email}"
 
+def export_sk(job_id):
+    return f"EXPORT#{job_id}"
 
 # ----------------------------------------------------------------- validation
 
@@ -393,9 +395,92 @@ def get_shared(event, identity, owner_id, char_id):
 
 # --------------------------------------------------------------------- exports
 
-def not_implemented(event, identity, *params):
-    raise ApiError(501, "PDF export is not implemented yet.")
+def create_export(event, identity, char_id):
+    # Verify that the requesting user owns the character
+    _get_owned_item(identity.sub, char_id)
 
+    job_id = str(uuid.uuid4())
+
+    item = {
+        "PK": user_pk(identity.sub),
+        "SK": export_sk(job_id),
+        "jobId": job_id,
+        "ownerId": identity.sub,
+        "characterId": char_id,
+        "status": "QUEUED",
+        "createdAt": utc_now(),
+    }
+
+    get_table().put_item(Item=item)
+
+    message = {
+        "jobId": job_id,
+        "ownerId": identity.sub,
+        "characterId": char_id,
+    }
+
+    try:
+        sqs = boto3.client("sqs")
+
+        sqs.send_message(
+            QueueUrl=os.environ["EXPORT_QUEUE_URL"],
+            MessageBody=json.dumps(message),
+        )
+
+    except Exception:
+        logger.exception("Failed to queue export job %s", job_id)
+
+        get_table().update_item(
+            Key={
+                "PK": user_pk(identity.sub),
+                "SK": export_sk(job_id),
+            },
+            UpdateExpression="SET #status = :failed",
+            ConditionExpression="#status = :queued",
+            ExpressionAttributeNames={
+                "#status": "status",
+            },
+            ExpressionAttributeValues={
+                ":failed": "FAILED",
+                ":queued": "QUEUED",
+            },
+        )
+
+        raise ApiError(500, "Failed to queue PDF export.")
+
+    return respond(202, {"jobId": job_id})
+
+
+def get_export_status(event, identity, job_id):
+    job = get_table().get_item(
+        Key={
+            "PK": user_pk(identity.sub),
+            "SK": export_sk(job_id),
+        },
+        ConsistentRead=True,
+    ).get("Item")
+
+    if not job:
+        raise ApiError(404, "Export job not found.")
+
+    result = {
+        "jobId": job_id,
+        "status": job["status"],
+    }
+
+    if job["status"] == "DONE":
+        s3 = boto3.client("s3")
+
+        result["downloadUrl"] = s3.generate_presigned_url(
+            "get_object",
+            Params={
+                "Bucket": os.environ["EXPORTS_BUCKET"],
+                "Key": job["s3Key"],
+            },
+            ExpiresIn=300,
+        )
+
+    return respond(200, result)
 
 # ---------------------------------------------------------------------- router
 
@@ -420,8 +505,8 @@ ROUTES = [
     _route("GET", "/shared", list_shared),
     _route("GET", "/shared/{ownerId}/{id}", get_shared),
 
-    _route("POST", "/characters/{id}/exports", not_implemented),
-    _route("GET", "/exports/{jobId}", not_implemented),
+    _route("POST", "/characters/{id}/exports", create_export),
+    _route("GET", "/exports/{jobId}", get_export_status),
 ]
 
 

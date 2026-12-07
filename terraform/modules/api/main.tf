@@ -55,7 +55,16 @@ resource "aws_iam_role_policy" "api" {
         Action   = ["logs:CreateLogStream", "logs:PutLogEvents"]
         Resource = "${aws_cloudwatch_log_group.api.arn}:*"
       },
-      # TODO when exports exist: s3 (presigned download urls) and sqs:SendMessage
+      {
+        Effect   = "Allow"
+        Action   = ["sqs:SendMessage"]
+        Resource = var.export_queue_arn
+      },
+      {
+        Effect   = "Allow"
+        Action   = ["s3:GetObject"]
+        Resource = "${var.exports_bucket_arn}/exports/*"
+      },
     ]
   })
 }
@@ -78,10 +87,11 @@ resource "aws_lambda_function" "api" {
 
   environment {
     variables = {
-      TABLE_NAME = var.table_name
+      TABLE_NAME       = var.table_name
+      EXPORT_QUEUE_URL = var.export_queue_url
+      EXPORTS_BUCKET   = var.exports_bucket_name
     }
   }
-
   depends_on = [aws_cloudwatch_log_group.api]
 
   # the github workflow deploys new images with update-function-code, so

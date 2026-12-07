@@ -30,3 +30,23 @@ variable "cognito_client_id" {
 variable "allowed_origins" {
   type = list(string)
 }
+
+variable "export_queue_url" {
+  type        = string
+  description = "URL of the PDF export SQS queue."
+}
+
+variable "export_queue_arn" {
+  type        = string
+  description = "ARN of the PDF export SQS queue."
+}
+
+variable "exports_bucket_name" {
+  type        = string
+  description = "Name of the private PDF exports bucket."
+}
+
+variable "exports_bucket_arn" {
+  type        = string
+  description = "ARN of the private PDF exports bucket."
+}

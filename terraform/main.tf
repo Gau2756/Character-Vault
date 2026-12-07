@@ -59,6 +59,11 @@ module "api" {
   cognito_issuer     = module.auth.issuer
   cognito_client_id  = module.auth.app_client_id
   allowed_origins    = [for u in var.app_urls : trimsuffix(u, "/")]
+
+  export_queue_url    = module.export.queue_url
+  export_queue_arn    = module.export.queue_arn
+  exports_bucket_name = module.export.exports_bucket_name
+  exports_bucket_arn  = module.export.exports_bucket_arn
 }
 
 module "data" {
