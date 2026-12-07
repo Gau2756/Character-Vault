@@ -13,3 +13,14 @@ variable "name" {
 variable "github_repo_sub" {
   type = string
 }
+
+
+
+#EDIT: add app_url / callback URLs
+
+# terraform/variables.tf
+variable "app_urls" {
+  type    = list(string)
+  default = ["http://localhost:5173/"]
+}
+
