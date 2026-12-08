@@ -89,17 +89,17 @@ resource "aws_cloudwatch_dashboard" "main" {
   dashboard_body = jsonencode({
     widgets = [
       {
-        type       = "metric"
-        x          = 0
-        y          = 0
-        width      = 12
-        height     = 6
+        type   = "metric"
+        x      = 0
+        y      = 0
+        width  = 12
+        height = 6
         properties = {
-          title   = "API Gateway errors"
-          region  = var.region
-          view    = "timeSeries"
-          stat    = "Sum"
-          period  = 60
+          title  = "API Gateway errors"
+          region = var.region
+          view   = "timeSeries"
+          stat   = "Sum"
+          period = 60
           metrics = [
             ["AWS/ApiGateway", "5xx", "ApiId", var.api_id, { label = "5xx" }],
             ["AWS/ApiGateway", "4xx", "ApiId", var.api_id, { label = "4xx" }],
@@ -107,16 +107,16 @@ resource "aws_cloudwatch_dashboard" "main" {
         }
       },
       {
-        type       = "metric"
-        x          = 12
-        y          = 0
-        width      = 12
-        height     = 6
+        type   = "metric"
+        x      = 12
+        y      = 0
+        width  = 12
+        height = 6
         properties = {
-          title   = "API Gateway latency (ms)"
-          region  = var.region
-          view    = "timeSeries"
-          period  = 60
+          title  = "API Gateway latency (ms)"
+          region = var.region
+          view   = "timeSeries"
+          period = 60
           metrics = [
             ["AWS/ApiGateway", "Latency", "ApiId", var.api_id, { stat = "Average", label = "avg" }],
             ["AWS/ApiGateway", "Latency", "ApiId", var.api_id, { stat = "p99", label = "p99" }],
@@ -124,17 +124,17 @@ resource "aws_cloudwatch_dashboard" "main" {
         }
       },
       {
-        type       = "metric"
-        x          = 0
-        y          = 6
-        width      = 12
-        height     = 6
+        type   = "metric"
+        x      = 0
+        y      = 6
+        width  = 12
+        height = 6
         properties = {
-          title   = "Lambda errors"
-          region  = var.region
-          view    = "timeSeries"
-          stat    = "Sum"
-          period  = 60
+          title  = "Lambda errors"
+          region = var.region
+          view   = "timeSeries"
+          stat   = "Sum"
+          period = 60
           metrics = [
             for k, fn in local.lambda_functions :
             ["AWS/Lambda", "Errors", "FunctionName", fn, { label = k }]
@@ -142,17 +142,17 @@ resource "aws_cloudwatch_dashboard" "main" {
         }
       },
       {
-        type       = "metric"
-        x          = 12
-        y          = 6
-        width      = 12
-        height     = 6
+        type   = "metric"
+        x      = 12
+        y      = 6
+        width  = 12
+        height = 6
         properties = {
-          title   = "Lambda duration (ms)"
-          region  = var.region
-          view    = "timeSeries"
-          stat    = "Average"
-          period  = 60
+          title  = "Lambda duration (ms)"
+          region = var.region
+          view   = "timeSeries"
+          stat   = "Average"
+          period = 60
           metrics = [
             for k, fn in local.lambda_functions :
             ["AWS/Lambda", "Duration", "FunctionName", fn, { label = k }]
@@ -160,17 +160,17 @@ resource "aws_cloudwatch_dashboard" "main" {
         }
       },
       {
-        type       = "metric"
-        x          = 0
-        y          = 12
-        width      = 12
-        height     = 6
+        type   = "metric"
+        x      = 0
+        y      = 12
+        width  = 12
+        height = 6
         properties = {
-          title   = "Export queue depth"
-          region  = var.region
-          view    = "timeSeries"
-          stat    = "Maximum"
-          period  = 60
+          title  = "Export queue depth"
+          region = var.region
+          view   = "timeSeries"
+          stat   = "Maximum"
+          period = 60
           metrics = [
             ["AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", var.queue_name, { label = "waiting" }],
             ["AWS/SQS", "ApproximateNumberOfMessagesNotVisible", "QueueName", var.queue_name, { label = "in progress" }],
@@ -178,17 +178,17 @@ resource "aws_cloudwatch_dashboard" "main" {
         }
       },
       {
-        type       = "metric"
-        x          = 12
-        y          = 12
-        width      = 12
-        height     = 6
+        type   = "metric"
+        x      = 12
+        y      = 12
+        width  = 12
+        height = 6
         properties = {
-          title   = "Dead-letter queue depth"
-          region  = var.region
-          view    = "timeSeries"
-          stat    = "Maximum"
-          period  = 60
+          title  = "Dead-letter queue depth"
+          region = var.region
+          view   = "timeSeries"
+          stat   = "Maximum"
+          period = 60
           metrics = [
             ["AWS/SQS", "ApproximateNumberOfMessagesVisible", "QueueName", var.dlq_name, { label = "failed exports", color = "#d62728" }],
           ]
