@@ -59,3 +59,26 @@ output "api_url" {
 output "api_function_name" {
   value = module.api.api_function_name
 }
+
+# frontend hosting
+output "site_bucket_name" {
+  value = module.frontend.site_bucket_name
+}
+
+output "cloudfront_distribution_id" {
+  value = module.frontend.cloudfront_distribution_id
+}
+
+# the live site. also already added to cognito callbacks and api cors
+output "app_url" {
+  value = "https://${module.frontend.cloudfront_domain}/"
+}
+
+# monitoring
+output "sns_topic_arn" {
+  value = module.monitoring.sns_topic_arn
+}
+
+output "dashboard_name" {
+  value = module.monitoring.dashboard_name
+}

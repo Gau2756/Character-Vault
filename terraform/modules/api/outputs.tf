@@ -6,3 +6,7 @@ output "api_url" {
 output "api_function_name" {
   value = aws_lambda_function.api.function_name
 }
+# monitoring needs this for the AWS/ApiGateway metrics (ApiId dimension)
+output "api_id" {
+  value = aws_apigatewayv2_api.this.id
+}

@@ -8,10 +8,10 @@ before changing someone else's.
 | cicd | ethan | role_arn, repo_urls | nothing (done) |
 | data | kang | table_name, table_arn | nothing |
 | auth | kang | user_pool_id, user_pool_arn, app_client_id, cognito_domain | cloudfront_domain (for the login callback and logout urls) |
-| export | gautam | queue_url, queue_arn, dlq_arn, exports_bucket_name, exports_bucket_arn, worker_function_name | table_name, table_arn |
+| export | gautam (+ismail) | queue_url, queue_arn, dlq_arn, exports_bucket_name, exports_bucket_arn, worker_function_name | table_name, table_arn |
 | api | kang | api_url, api_function_name | table_name, table_arn, user_pool_arn, queue_url, queue_arn, exports_bucket_name, exports_bucket_arn, cloudfront_domain (for cors) |
 | frontend | ismail | site_bucket_name, cloudfront_domain, cloudfront_distribution_id | nothing |
-| monitoring | ismail | sns_topic_arn | api_function_name, worker_function_name, queue and dlq names, api name |
+| monitoring | ismail | sns_topic_arn, dashboard_name | api_id, api_function_name, worker_function_name, queue_name, dlq_name, alert_emails |
 
 Order that works with no loops: frontend, data, export, auth, api, monitoring.
 
