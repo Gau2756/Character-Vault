@@ -2,7 +2,7 @@
 
 
 
-![Untitled](https://github.com/user-attachments/assets/c121557d-9816-4ed6-8599-a38a47979c70)
+![Untitled](ArchitectureChart.png)
 
 
 ## Deploying the frontend (S3 + CloudFront)
