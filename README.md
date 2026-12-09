@@ -13,23 +13,7 @@ Character Vault is a cloud-based character management application for tabletop r
 - Infrastructure provisioning using Terraform.
 - Application monitoring and email alerts.
 
-## Technology Stack
 
-| Component | Technology |
-|---|---|
-| Frontend | React, TypeScript, Vite |
-| Backend | Python, AWS Lambda |
-| API | Amazon API Gateway |
-| Authentication | Amazon Cognito |
-| Database | Amazon DynamoDB |
-| Message queue | Amazon SQS |
-| PDF generation | ReportLab |
-| Storage | Amazon S3 |
-| Frontend hosting | Amazon CloudFront |
-| Container registry | Amazon ECR |
-| Infrastructure as code | Terraform |
-| CI/CD | GitHub Actions |
-| Monitoring | Amazon CloudWatch, Amazon SNS |
 
 ## Repository Structure
 
