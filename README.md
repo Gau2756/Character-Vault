@@ -2,7 +2,6 @@
 
 
 
-![Untitled](ArchitectureChart.png)
 
 
 ## Deploying the frontend (S3 + CloudFront)
