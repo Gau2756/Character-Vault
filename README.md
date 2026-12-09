@@ -411,35 +411,7 @@ curl -i "$API_URL/characters"
 
 The protected endpoint should return HTTP `401 Unauthorized`.
 
-### Application Verification
 
-Open the deployed CloudFront URL and verify the following:
-
-- [ ] Register a new account and verify the email address.
-- [ ] Sign in through Cognito.
-- [ ] Create a character.
-- [ ] Edit and save character information.
-- [ ] Refresh the page and verify that changes persist.
-- [ ] Share a character with another registered user.
-- [ ] Verify that the recipient has read-only access.
-- [ ] Revoke character sharing.
-- [ ] Export a character as a PDF.
-- [ ] Download and open the generated PDF.
-- [ ] Delete a character.
-- [ ] Sign out.
-
-### PDF Export Request Flow
-
-PDF generation is performed asynchronously:
-
-1. The frontend submits an export request to the API.
-2. The API creates an export job in DynamoDB with a `QUEUED` status.
-3. The API sends a message to the SQS export queue.
-4. SQS triggers the worker Lambda.
-5. The worker retrieves the character from DynamoDB and generates a PDF using ReportLab.
-6. The worker uploads the PDF to the private exports bucket and updates the job status to `DONE`.
-7. The frontend polls the API for the job status.
-8. The API returns a presigned S3 download URL valid for five minutes.
 
 Messages that repeatedly fail processing are moved to the dead-letter queue for investigation.
 
@@ -643,16 +615,7 @@ Check the AWS console for any remaining resources, including:
 
 Remove any remaining project-specific resources that are no longer required.
 
-## Security
 
-- Authentication is managed by Amazon Cognito.
-- Protected API endpoints require valid JWTs.
-- Character ownership and sharing permissions are enforced by the backend.
-- Frontend and PDF storage buckets are private.
-- PDF downloads use temporary presigned S3 URLs.
-- Lambda functions use scoped IAM permissions.
-- GitHub Actions authenticates with AWS using OpenID Connect instead of permanent AWS access keys.
-- Application traffic uses HTTPS.
 
 ## Team
 
