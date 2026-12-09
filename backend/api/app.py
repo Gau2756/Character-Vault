@@ -1,15 +1,9 @@
-"""Character Vault API: one lambda behind an API Gateway HTTP API (payload v2).
-
-API Gateway has already checked the cognito id token by the time we run, so
-the verified claims (sub, email) are read from the request context.
-
-DynamoDB layout (see terraform/modules/data/main.tf):
+"""
   character   PK=USER#<sub>       SK=CHAR#<id>
   share       PK=USER#<ownerSub>  SK=SHARE#<charId>#<email>
               GSI1PK=EMAIL#<email>  GSI1SK=OWNER#<ownerSub>#CHAR#<charId>
 
 
-              THIS PART IS AI GENERATED 
 """
 
 import base64
